@@ -1,0 +1,156 @@
+/* Genel Stil ve Vücut Ayarları */
+:root {
+    --bg-color: #f4f7f9;        /* Açık Gri Arka Plan */
+    --card-bg-color: #ffffff;   /* Beyaz Kart Arka Planı */
+    --primary-color: #007bff;   /* Canlı Mavi Vurgu Rengi */
+    --text-color: #333333;      /* Koyu Gri Metin Rengi */
+    --border-color: #ced4da;    /* Açık Gri Sınır Rengi */
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: Arial, sans-serif;
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Ana Konteyner */
+#container {
+    background-color: var(--card-bg-color);
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px var(--shadow-color);
+    width: 100%;
+    max-width: 500px;
+    box-sizing: border-box;
+}
+
+/* Başlık */
+.header-wrapper h4 {
+    margin-top: 0;
+    margin-bottom: 30px;
+    font-size: 1.7em;
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--primary-color);
+    padding-bottom: 10px;
+    display: inline-block;
+    letter-spacing: 0.5px;
+}
+
+/* Giriş ve Seçim Alanlarının Kapsayıcısı */
+#main > div:nth-child(2) {
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+/* Giriş Kutuları ve Seçim Kutuları (Input ve Select) */
+input[type="number"], select {
+    background-color: #f8f9fa;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 12px 15px;
+    border-radius: 6px;
+    font-size: 1em;
+    outline: none;
+    transition: all 0.2s ease;
+    flex-grow: 1;
+    min-width: 130px;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+input[type="number"]:focus, select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+    background-color: #ffffff;
+}
+
+/* Sonuç Kutusu */
+#result {
+    font-weight: bold;
+    background-color: #e9ecef;
+    cursor: default;
+    opacity: 0.9;
+}
+
+/* Ok Simgesi (Font Awesome) - Butonun yanındaki ok */
+.fa-solid.fa-arrow-right {
+    display: none; /* Swap butonu olduğu için bu oku gizliyoruz */
+}
+
+/* Swap Butonu Stili */
+#swapButton {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 50%; /* Yuvarlak buton */
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+    box-shadow: 0 2px 4px var(--shadow-color);
+    flex-shrink: 0; /* Küçülmesini engelle */
+}
+
+#swapButton i {
+    font-size: 1.2em;
+}
+
+#swapButton:hover {
+    background-color: #0056b3; /* Koyu mavi hover rengi */
+    transform: rotate(180deg); /* Dönerken görsel efekt */
+}
+
+#swapButton:active {
+    transform: scale(0.95);
+}
+
+
+/* Telif Hakkı (Copyright) Metni */
+#main > span {
+    display: block;
+    margin-top: 25px;
+    font-size: 0.75em;
+    color: #6c757d;
+    text-align: center;
+}
+
+/* DUYARLI TASARIM (Mobil Cihazlar İçin) */
+@media (max-width: 550px) {
+    #container {
+        padding: 25px;
+        border-radius: 0;
+    }
+    
+    /* Swap butonunu ve ok simgesini dikey görünümde gizle */
+    #swapButton {
+        display: none; 
+    }
+
+    #main > div:nth-child(2) {
+        flex-direction: column; /* Öğeleri alt alta diz */
+        gap: 10px;
+    }
+
+    input[type="number"], select {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+}
